@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prismatic Games | Booster Boxes & TCG Gear</title>
+  <meta name="description" content="Sealed booster boxes and accessories for Riftbound, Magic: The Gathering and Pokémon TCG. Weekly events, fast shipping." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=mac2" />
+</head>
+<body>
+
+  <!-- ============ Announcement bar ============ -->
+  <div class="announce" aria-label="Store announcements">
+    <div class="announce__track">
+      <span>✦ Free tracked shipping over €150</span>
+      <span>✦ Every booster box ships factory-sealed in a double-wall mailer</span>
+      <span>✦ Pre-order price-drop guarantee</span>
+      <span>✦ Riftbound draft every Saturday, book your seat</span>
+      <span>✦ Free tracked shipping over €150</span>
+      <span>✦ Every booster box ships factory-sealed in a double-wall mailer</span>
+      <span>✦ Pre-order price-drop guarantee</span>
+      <span>✦ Riftbound draft every Saturday, book your seat</span>
+    </div>
+  </div>
+
+  <!-- ============ Header ============ -->
+  <header class="header" id="top">
+    <div class="header__inner">
+      <button class="icon-btn header__burger" aria-label="Open menu" data-open="mobile-nav">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+
+      <a href="#top" class="header__logo" aria-label="Prismatic Games home">
+        <img src="assets/logo.webp" alt="Prismatic Games" width="1451" height="750" />
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <div class="nav__item has-mega">
+          <button class="nav__link">Shop <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega" id="mega"></div>
+        </div>
+        <a class="nav__link" href="#boosters" data-filter-game="riftbound">Riftbound</a>
+        <a class="nav__link" href="#boosters" data-filter-game="mtg">Magic</a>
+        <a class="nav__link" href="#boosters" data-filter-game="pokemon">Pokémon</a>
+        <a class="nav__link" href="#gear">Accessories</a>
+        <a class="nav__link" href="#play">Play</a>
+        <a class="nav__link nav__link--hot" href="#boosters" data-filter-badge="preorder">Pre-orders</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" aria-label="Search" data-open="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a class="icon-btn hide-sm" href="#account" aria-label="Account">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        </a>
+        <button class="icon-btn cart-btn" aria-label="Open cart" data-open="cart">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__light"></div>
+        <div class="sparkles" id="sparkles"></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__star">✦</span> Riftbound · Magic · Pokémon</p>
+          <h1 class="hero__title">Crack open<br /><span class="prism-text">something legendary.</span></h1>
+          <p class="hero__sub">Factory-sealed booster boxes, tournament-grade gear and a table waiting for you every week. Built by players, for players.</p>
+          <div class="hero__ctas">
+            <a href="#boosters" class="btn btn--prism">Shop booster boxes<svg class="btn__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a href="#boosters" class="btn btn--ghost" data-filter-badge="preorder">See pre-orders</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>24h</strong><span>dispatch</span></li>
+            <li><strong>100%</strong><span>sealed &amp; authentic</span></li>
+            <li><strong>5×</strong><span>events weekly</span></li>
+          </ul>
+        </div>
+
+        <div class="stage" id="heroStage" aria-label="Featured booster boxes"></div>
+      </div>
+    </section>
+
+    <!-- ============ Game tiles ============ -->
+    <section class="games container" aria-label="Shop by game">
+      <div id="gameTiles" class="games__grid"></div>
+    </section>
+
+    <!-- ============ Booster boxes ============ -->
+    <section class="section container" id="boosters">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Sealed product</p>
+          <h2 class="section__title">Booster Boxes</h2>
+        </div>
+        <div class="toolbar">
+          <div class="chips" role="tablist" id="gameChips"></div>
+          <label class="select">
+            <span class="sr-only">Sort</span>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="ppp">Best price per pack</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="kind-tabs" id="kindTabs"></div>
+      <div class="grid" id="boosterGrid"></div>
+    </section>
+
+    <!-- ============ Spotlight / countdown ============ -->
+    <section class="container">
+      <div class="spotlight" id="spotlight"></div>
+    </section>
+
+    <!-- ============ Accessories ============ -->
+    <section class="section container" id="gear">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Protect &amp; play</p>
+          <h2 class="section__title">Gear Up</h2>
+        </div>
+        <div class="seg" id="gearTabs" role="tablist"></div>
+      </div>
+      <div class="grid grid--gear" id="gearGrid"></div>
+    </section>
+
+    <!-- ============ Play / events ============ -->
+    <section class="section container" id="play">
+      <div class="play">
+        <div class="play__copy">
+          <p class="eyebrow">✦ In-store &amp; organised play</p>
+          <h2 class="section__title">Pull up a chair.</h2>
+          <p class="muted">Our tables are open five nights a week. Draft, constructed, Commander pods and Pokémon League. All skill levels welcome, loaner decks on hand.</p>
+          <div class="play__perks">
+            <div><strong>Prize support</strong><span>Booster packs for top finishers every event</span></div>
+            <div><strong>Loaner decks</strong><span>Never played? Borrow a deck and learn at the table</span></div>
+            <div><strong>Store credit</strong><span>Earn credit on every event entry</span></div>
+          </div>
+        </div>
+        <ol class="schedule" id="schedule"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Trust strip ============ -->
+    <section class="container trust">
+      <div><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><strong>Sealed &amp; authentic</strong><span>Sourced from official distributors only</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><strong>Ships in 24h</strong><span>Tracked, insured, double-boxed</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><strong>Price-drop promise</strong><span>Pre-order cheaper? We refund the difference</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M21 12c0 4.4-4 8-9 8-1.4 0-2.8-.3-4-.8L3 20l1.3-3.9C3.5 14.9 3 13.5 3 12c0-4.4 4-8 9-8s9 3.6 9 8Z"/></svg><strong>Real humans</strong><span>Players answering your questions</span></div>
+    </section>
+
+    <!-- ============ Newsletter ============ -->
+    <section class="container">
+      <div class="newsletter">
+        <div>
+          <h3>Never miss a restock.</h3>
+          <p class="muted">Allocation alerts, pre-order drops and event invites. One email a week, max.</p>
+        </div>
+        <form class="newsletter__form" id="newsletterForm">
+          <label class="sr-only" for="nlEmail">Email</label>
+          <input id="nlEmail" type="email" placeholder="you@example.com" required />
+          <button class="btn btn--prism" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo.webp" alt="Prismatic Games" width="1451" height="750" />
+        <p class="muted">Your local game store for Riftbound, Magic: The Gathering and Pokémon TCG.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#boosters" data-filter-game="riftbound">Riftbound</a>
+        <a href="#boosters" data-filter-game="mtg">Magic: The Gathering</a>
+        <a href="#boosters" data-filter-game="pokemon">Pokémon TCG</a>
+        <a href="#boosters" data-filter-badge="preorder">Pre-orders</a>
+      </div>
+      <div>
+        <h4>Accessories</h4>
+        <a href="#gear" data-gear="playmat">Playmats</a>
+        <a href="#gear" data-gear="sleeves">Sleeves</a>
+        <a href="#gear" data-gear="deckbox">Deck boxes</a>
+        <a href="#gear" data-gear="binder">Binders</a>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <a href="#">Shipping &amp; returns</a>
+        <a href="#">Pre-order policy</a>
+        <a href="#">Contact us</a>
+        <a href="#play">Events</a>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <span>© <span id="year"></span> Prismatic Games. All rights reserved.</span>
+      <span class="muted">Riftbound, Magic: The Gathering and Pokémon are trademarks of their respective owners. Prismatic Games is an independent retailer.</span>
+    </div>
+  </footer>
+
+  <!-- ============ Overlays ============ -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <aside class="drawer drawer--right" id="cart" aria-label="Cart" aria-hidden="true">
+    <div class="drawer__head">
+      <h3>Your cart</h3>
+      <button class="icon-btn" data-close aria-label="Close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="ship-meter" id="shipMeter"></div>
+    <div class="drawer__body" id="cartBody"></div>
+    <div class="drawer__foot" id="cartFoot"></div>
+  </aside>
+
+  <aside class="drawer drawer--left" id="mobile-nav" aria-label="Menu" aria-hidden="true">
+    <div class="drawer__head">
+      <img src="assets/logo.webp" alt="Prismatic Games" class="drawer__logo" />
+      <button class="icon-btn" data-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="drawer__body mnav" id="mobileNav"></div>
+  </aside>
+
+  <div class="search" id="search" aria-hidden="true">
+    <div class="search__panel">
+      <div class="search__bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search booster boxes, sleeves, playmats…" autocomplete="off" />
+        <button class="icon-btn" data-close aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="search__suggest" id="searchSuggest"></div>
+      <div class="search__results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="quickview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal__card" id="quickviewCard"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js?v=mac2"></script>
+  <script src="js/app.js?v=mac2"></script>
+</body>
+</html>
