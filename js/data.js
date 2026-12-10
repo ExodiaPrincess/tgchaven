@@ -155,7 +155,13 @@ window.STORE = {
       desc: "30 Play Boosters, built for drafting and opening alike. Back to the halls of Strixhaven." },
     { id: "mtg-strix-coll", game: "mtg", cat: "booster", set: "Secrets of Strixhaven", name: "MTG Secrets of Strixhaven Collector Booster Box",
       kind: "Collector Booster Box", packs: 12, cards: 15, price: 329.9, badge: "hot", stock: 4,
-      render: "assets/products/mtg-sos-collector.webp",   // official WPN product shot
+      // 3D model unwrapped from Wizards' official WPN product shots
+      faces: {
+        front: "assets/products/mtg-sos-collector/front.webp", left: "assets/products/mtg-sos-collector/left.webp", right: "assets/products/mtg-sos-collector/right.webp",
+        top: "assets/products/mtg-sos-collector/top.webp",
+        header: "assets/products/mtg-sos-collector/header.webp",
+        base: "#2b1f16", dims: [200, 180, 107, 46],
+      },
       art: { c1: "#0b0a14", c2: "#3a2a5e", c3: "#ffd36b", acc: "#ff9a3c" },
       desc: "12 Collector Boosters loaded with foils, borderless treatments and serialised chase cards." },
     { id: "mtg-lorwyn-play", game: "mtg", cat: "booster", set: "Lorwyn Eclipsed", name: "MTG Lorwyn Eclipsed Play Booster Box",
@@ -182,7 +188,14 @@ window.STORE = {
       desc: "Universes Beyond meets the four nations. 30 Play Boosters." },
     { id: "mtg-eoe-coll", game: "mtg", cat: "booster", set: "Edge of Eternities", name: "MTG Edge of Eternities Collector Booster Box",
       kind: "Collector Booster Box", packs: 12, cards: 15, price: 289.9, compare: 319.9, badge: "sale", stock: 6,
-      render: "assets/products/mtg-eoe-collector.webp",   // official WPN product shot
+      // 3D model unwrapped from Wizards' official WPN product shots
+      faces: {
+        front: "assets/products/mtg-eoe-collector/front.webp", left: "assets/products/mtg-eoe-collector/left.webp", right: "assets/products/mtg-eoe-collector/right.webp",
+        top: "assets/products/mtg-eoe-collector/top.webp",
+        header: "assets/products/mtg-eoe-collector/header.webp",
+        base: "#c8d232", dims: [200, 180, 107, 46],
+      },
+      render: "assets/products/mtg-eoe-collector.webp",   // thumbnail
       art: { c1: "#04060f", c2: "#14204a", c3: "#9b7bff", acc: "#5fe1ff" },
       desc: "Sci-fi Magic at its shiniest: 12 Collector Boosters." },
 
@@ -230,8 +243,14 @@ window.STORE = {
       art: { c1: "#2a0b0b", c2: "#7a1f2a", c3: "#ff6a6a", acc: "#e8b54a" },
       desc: "A tournament-ready preconstructed deck built around a single champion." },
     { id: "mtg-bundle", game: "mtg", cat: "bundle", set: "Secrets of Strixhaven", name: "MTG Secrets of Strixhaven Bundle",
-      kind: "Bundle", price: 54.9, stock: 20, dims: [190, 190, 90],
-      render: "assets/products/mtg-sos-bundle.webp",      // official WPN product shot
+      kind: "Bundle", price: 54.9, stock: 20,
+      // 3D model unwrapped from Wizards' official WPN product shots
+      faces: {
+        front: "assets/products/mtg-sos-bundle/front.webp", left: "assets/products/mtg-sos-bundle/left.webp", right: "assets/products/mtg-sos-bundle/right.webp",
+        top: "assets/products/mtg-sos-bundle/top.webp",
+        base: "#5c2e1e", dims: [200, 137, 109],
+      },
+      render: "assets/products/mtg-sos-bundle.webp",      // thumbnail
       art: { c1: "#10142e", c2: "#2b3a8a", c3: "#7fb2ff", acc: "#f3c06b" },
       desc: "9 Play Boosters, a foil promo, 30 foil + 30 non-foil basics, spindown and storage box." },
     { id: "mtg-commander", game: "mtg", cat: "bundle", set: "Commander", name: "MTG Commander Deck",
