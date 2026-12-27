@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=ds1" />
-  <link rel="stylesheet" href="css/admin.css?v=ds1" />
+  <link rel="stylesheet" href="css/admin.css?v=ds2" />
 </head>
 <body>
   <header class="ad-top">
@@ -47,14 +47,8 @@
         <label class="select"><span class="sr-only">Jogo</span><select id="game"></select></label>
       </div>
       <div class="chips" id="filters"></div>
-      <form class="ad-bulk" id="bulk" hidden>
-        <label for="bulkOff">Desconto para a lista abaixo</label>
-        <input class="ad-input" id="bulkOff" inputmode="numeric" autocomplete="off" placeholder="%" />
-        <button class="ad-link" id="bulkGo"></button>
-        <small id="bulkNote"></small>
-        <small class="ad-bulk__law">O preço normal aparece riscado na loja. Por lei, tem de ser o mais baixo dos 30 dias anteriores à promoção.</small>
-      </form>
-      <p class="ad-bulk" id="noDiscounts" hidden>Para usares descontos, corre primeiro o ficheiro supabase/descontos.sql no Supabase.</p>
+      <p class="ad-tip" id="noDiscounts" hidden><b>Descontos por ativar.</b> Já podes ver o novo preço, mas só o consegues guardar depois de correres o ficheiro supabase/descontos.sql no Supabase.</p>
+      <p class="ad-tip">Com desconto, o preço normal aparece riscado na loja. Por lei, tem de ser o mais baixo dos 30 dias anteriores.</p>
       <div id="rows"></div>
     </section>
   </main>
@@ -70,6 +64,6 @@
 
   <script src="js/data.js?v=ds1"></script>
   <script src="js/stock.js?v=ds1"></script>
-  <script src="js/admin.js?v=ds1"></script>
+  <script src="js/admin.js?v=ds2"></script>
 </body>
 </html>

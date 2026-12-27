@@ -59,9 +59,10 @@
   const readStock = (t) => (/^\d{1,5}$/.test(String(t).trim()) ? Number(t) : null);
   const readOff = (t) => { const s = String(t).replace(/[\s%]/g, "") || "0"; return /^\d{1,2}$/.test(s) && Number(s) <= MAX_OFF ? Number(s) : null; };
   const valid = (d) => readPrice(d.price) !== null && readStock(d.stock) !== null && readOff(d.discount) !== null;
-  const offText = (d) => {
+  /** What the customer will pay, worked out while typing. */
+  const newPrice = (d) => {
     const n = typeof d.price === "number" ? d.price : readPrice(d.price), off = readOff(d.discount);
-    return off === null ? `De 0 a ${MAX_OFF}` : n && off ? `Fica a ${priceText(DB.final(n, off))} €` : "";
+    return off === null ? `De 0 a ${MAX_OFF}` : n && off ? `${priceText(DB.final(n, off))} €` : "–";
   };
 
   const FILTERS = [
@@ -81,11 +82,12 @@
       <img src="${esc(pic)}" alt="" loading="lazy" width="56" height="56" />
       <div class="ad-row__name"><h2>${esc(p.name)}</h2><p>${esc(S.games[p.game].short || S.games[p.game].name)} · ${esc(p.kind)}${p.badge === "preorder" ? " · Pré-venda" : ""} ${tag}</p></div>
       <label class="ad-field ad-price">Preço (€)<input class="ad-input" data-f="price" inputmode="decimal" autocomplete="off" value="${esc(typeof d.price === "number" ? priceText(d.price) : d.price)}" /></label>
+      <label class="ad-field ad-off">Desconto (%)<input class="ad-input" data-f="discount" inputmode="numeric" autocomplete="off" placeholder="0" value="${esc(d.discount || "")}" /></label>
+      <div class="ad-field ad-new">Novo preço<output data-final></output></div>
       <div class="ad-field ad-stock"><span id="s-${esc(p.id)}">Stock</span><div class="ad-step">
         <button type="button" data-step="-1" aria-label="Menos um">−</button>
         <input class="ad-input" data-f="stock" inputmode="numeric" autocomplete="off" aria-labelledby="s-${esc(p.id)}" value="${esc(d.stock)}" />
         <button type="button" data-step="1" aria-label="Mais um">+</button></div></div>
-      ${discounts ? `<label class="ad-field ad-off">Desconto (%)<input class="ad-input" data-f="discount" inputmode="numeric" autocomplete="off" placeholder="0" value="${esc(d.discount || "")}" /><small data-final></small></label>` : ""}
       <label class="ad-check"><input type="checkbox" data-f="visible"${d.visible ? " checked" : ""} /> Na loja</label>
       ${saved[p.id] ? "" : `<button type="button" class="ad-link" data-confirm>Está certo</button>`}
     </article>`;
@@ -95,12 +97,10 @@
     el.classList.toggle("is-changed", !!d);
     el.querySelector('[data-f="price"]').setAttribute("aria-invalid", !!d && readPrice(d.price) === null);
     el.querySelector('[data-f="stock"]').setAttribute("aria-invalid", !!d && readStock(d.stock) === null);
-    const off = el.querySelector('[data-f="discount"]');
-    if (off) {
-      const p = S.products.find((x) => x.id === el.dataset.id);
-      off.setAttribute("aria-invalid", !!d && readOff(d.discount) === null);
-      el.querySelector("[data-final]").textContent = offText(now(p));
-    }
+    const p = S.products.find((x) => x.id === el.dataset.id), out = el.querySelector("[data-final]");
+    el.querySelector('[data-f="discount"]').setAttribute("aria-invalid", !!d && readOff(d.discount) === null);
+    out.textContent = newPrice(now(p));
+    out.classList.toggle("is-on", readOff(now(p).discount) > 0);
     const ok = el.querySelector("[data-confirm]");
     if (ok) ok.hidden = !!d;
   }
@@ -111,12 +111,8 @@
     return items.filter(({ p, find }) => (!view.game || p.game === view.game) && test(p) && terms.every((t) => find.includes(t))).map((i) => i.p);
   }
   function render() {
-    const list = listed(), sure = list.filter((p) => saved[p.id]).length;
-    $("#bulk").hidden = !discounts || !list.length;
+    const list = listed();
     $("#noDiscounts").hidden = discounts;
-    $("#bulkGo").textContent = sure === 1 ? "Aplicar a 1 produto" : `Aplicar a ${sure} produtos`;
-    $("#bulkGo").disabled = !sure;
-    $("#bulkNote").textContent = sure < list.length ? `${list.length - sure} desta lista ${list.length - sure === 1 ? "fica" : "ficam"} de fora: confirma primeiro o preço.` : "";
     $("#filters").innerHTML = FILTERS.map(([k, l, f]) => `<button class="chip${k === view.filter ? " is-active" : ""}" data-filter="${k}" aria-pressed="${k === view.filter}">${l} <small>${S.products.filter(f).length}</small></button>`).join("");
     $("#rows").innerHTML = list.map(rowHTML).join("") || `<p class="empty">Nenhum produto encontrado.</p>`;
     document.querySelectorAll(".ad-row").forEach(paintRow);
@@ -198,6 +194,11 @@
   let saving = false;
   $("#save").addEventListener("click", async () => {
     const sent = { ...draft };
+    if (!discounts && Object.values(sent).some((d) => readOff(d.discount) > 0)) {
+      try { discounts = (await send("/rest/v1/inventory?select=discount&limit=1")).ok; } catch { /* stays off */ }
+      if (!discounts) { note("O desconto ainda não pode ser guardado: falta ativar os descontos no Supabase.", true); return; }
+      $("#noDiscounts").hidden = true;
+    }
     const rows = Object.entries(sent).map(([id, d]) => ({ id, price: readPrice(d.price), stock: readStock(d.stock), visible: d.visible, ...(discounts && { discount: readOff(d.discount) }) }));
     saving = true; bar();
     try {
@@ -212,20 +213,6 @@
       render();
       note(`Guardado. ${back.length === 1 ? "O produto já está atualizado" : `${back.length} produtos já estão atualizados`} na loja.`);
     } catch (e) { failed(e, "guardar"); } finally { saving = false; if (!$("#panel").hidden) bar(); }
-  });
-  // the same discount for every confirmed product on screen; nothing changes in the shop until "Guardar"
-  $("#bulk").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const off = $("#bulkOff").value.trim() ? readOff($("#bulkOff").value) : null;
-    if (off === null) { note(`Escreve um desconto entre 0 e ${MAX_OFF}. Usa 0 para tirar o desconto.`, true); $("#bulkOff").focus(); return; }
-    listed().filter((p) => saved[p.id]).forEach((p) => {
-      const d = { ...now(p), discount: off }, b = base(p);
-      if (readPrice(d.price) === b.price && readStock(d.stock) === b.stock && d.visible === b.visible && off === b.discount) delete draft[p.id];
-      else draft[p.id] = d;
-    });
-    $("#bulkOff").value = "";
-    render();
-    note(Object.keys(draft).length ? "Vê os preços finais e carrega em “Guardar”." : "Estes produtos já têm esse desconto.");
   });
   $("#undo").addEventListener("click", () => { Object.keys(draft).forEach((k) => delete draft[k]); render(); });
 
