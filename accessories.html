@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acessórios TCG: Playmats, Sleeves e Deck Boxes | Prismatic Games</title>
+  <meta name="description" content="Playmats, sleeves, deck boxes, binders, dados e arrumação. Acessórios de cada jogo e acessórios que servem para todos, num só sítio." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=co1" />
+</head>
+<body data-view="accessories">
+  <script src="js/layout.js?v=co1"></script>
+  <script>LAYOUT.print("header")</script>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero hero--game">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__light"></div>
+        <div class="sparkles" id="sparkles"></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__star">✦</span> Protege e joga</p>
+          <h1 class="hero__title"><span class="prism-text">Acessórios</span></h1>
+          <p class="hero__sub">Playmats, sleeves, deck boxes, binders, dados e arrumação. Acessórios de cada jogo e acessórios que servem para todos, num só sítio.</p>
+          <div class="hero__ctas">
+            <a href="#gear" class="btn btn--prism">Ver acessórios<svg class="btn__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+
+        <div class="stage" id="heroStage" aria-label="Acessórios em destaque"></div>
+      </div>
+    </section>
+
+    <!-- ============ Accessories ============ -->
+    <section class="section container" id="gear">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Para todos os jogos</p>
+          <h2 class="section__title">Todos os acessórios</h2>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="gearGames"></div>
+          <label class="select">
+            <span class="sr-only">Ordenar acessórios</span>
+            <select data-sort="gear"></select>
+          </label>
+        </div>
+      </div>
+      <div class="kind-tabs" id="gearTabs"></div>
+      <div class="grid grid--gear" id="gearGrid"></div>
+    </section>
+
+    <!-- ============ Games ============ -->
+    <section class="section container" id="more-games">
+      <div class="section__head">
+        <h2 class="section__title">Comprar por jogo</h2>
+      </div>
+      <div id="gameTiles" class="games__grid"></div>
+    </section>
+
+    <script>LAYOUT.print("promises")</script>
+  </main>
+
+  <script>LAYOUT.print("footer")</script>
+
+  <script src="js/data.js?v=co1"></script>
+  <script src="js/app.js?v=co1"></script>
+</body>
+</html>

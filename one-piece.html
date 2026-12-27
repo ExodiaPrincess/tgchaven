@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>One Piece Card Game: Booster Boxes e Starter Decks | Prismatic Games</title>
+  <meta name="description" content="Booster boxes seladas, starter decks e double packs, além de playmats, sleeves, deck boxes e binders de One Piece." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=co1" />
+</head>
+<body data-page="onepiece">
+  <script src="js/layout.js?v=co1"></script>
+  <script>LAYOUT.print("header")</script>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero hero--game">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__light"></div>
+        <div class="sparkles" id="sparkles"></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__star">✦</span> Faz-te ao mar</p>
+          <h1 class="hero__title"><span class="prism-text">One Piece Card Game</span></h1>
+          <p class="hero__sub">Booster boxes seladas, starter decks e double packs, além de playmats, sleeves, deck boxes e binders de One Piece.</p>
+          <div class="hero__ctas">
+            <a href="#boosters" class="btn btn--prism">Ver booster boxes<svg class="btn__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a href="#gear" class="btn btn--ghost">Ver acessórios</a>
+          </div>
+        </div>
+
+        <div class="stage" id="heroStage" aria-label="Caixas de One Piece Card Game em destaque"></div>
+      </div>
+    </section>
+
+    <!-- ============ Booster boxes ============ -->
+    <section class="section container" id="boosters">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Produto selado</p>
+          <h2 class="section__title">Booster Boxes</h2>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="kindChips" hidden></div>
+          <label class="select">
+            <span class="sr-only">Ordenar</span>
+            <select data-sort="boxes"></select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="boosterGrid"></div>
+    </section>
+
+    <!-- ============ Decks, bundles and sets ============ -->
+    <section class="section container" id="bundles">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Pronto a jogar</p>
+          <h2 class="section__title">Starter Decks e Sets</h2>
+        </div>
+      </div>
+      <div class="grid" id="bundleGrid"></div>
+    </section>
+
+    <!-- ============ Countdown: shows only while the spotlight product (js/data.js) is from this game ============ -->
+    <section class="container" hidden>
+      <div class="spotlight" id="spotlight"></div>
+    </section>
+
+    <!-- ============ Accessories ============ -->
+    <section class="section container" id="gear">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Protege e joga</p>
+          <h2 class="section__title">Acessórios One Piece</h2>
+        </div>
+        <div class="toolbar">
+          <div class="seg" id="gearTabs" role="tablist"></div>
+          <label class="select">
+            <span class="sr-only">Ordenar acessórios</span>
+            <select data-sort="gear"></select>
+          </label>
+        </div>
+      </div>
+      <div class="grid grid--gear" id="gearGrid"></div>
+      <p class="gear-more"><a href="accessories.html">Ver todos os acessórios</a></p>
+    </section>
+
+    <!-- ============ Events: shows only when this game has some in js/data.js ============ -->
+    <section class="section container" id="play" hidden>
+      <div class="play">
+        <div class="play__copy">
+          <p class="eyebrow">✦ Eventos na loja</p>
+          <h2 class="section__title">Puxa uma cadeira.</h2>
+          <p class="muted">Todos os níveis são bem-vindos e temos decks para emprestar.</p>
+        </div>
+        <ol class="schedule" id="schedule"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Other games ============ -->
+    <section class="section container" id="more-games">
+      <div class="section__head">
+        <h2 class="section__title">Mais jogos</h2>
+      </div>
+      <div id="gameTiles" class="games__grid games__grid--pairs"></div>
+    </section>
+
+    <script>LAYOUT.print("promises")</script>
+  </main>
+
+  <script>LAYOUT.print("footer")</script>
+
+  <script src="js/data.js?v=co1"></script>
+  <script src="js/app.js?v=co1"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todos os produtos | Prismatic Games</title>
+  <meta name="description" content="Pesquisa e ordena todas as booster boxes, decks e acessórios da Prismatic Games por preço, popularidade, jogo ou tipo." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=co1" />
+</head>
+<body data-view="shop">
+  <script src="js/layout.js?v=co1"></script>
+  <script>LAYOUT.print("header")</script>
+
+  <main>
+    <!-- ============ All products: search results, filters and sorting ============ -->
+    <section class="section section--shop container" id="shop">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ <span id="shopCount" aria-live="polite"></span></p>
+          <h1 class="section__title" id="shopTitle">Todos os produtos</h1>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="shopGames"></div>
+          <label class="select">
+            <span class="sr-only">Ordenar produtos</span>
+            <select data-sort="shop"></select>
+          </label>
+        </div>
+      </div>
+      <div class="kind-tabs" id="shopTypes"></div>
+      <div class="grid" id="shopGrid"></div>
+    </section>
+
+    <script>LAYOUT.print("promises")</script>
+  </main>
+
+  <script>LAYOUT.print("footer")</script>
+
+  <script src="js/data.js?v=co1"></script>
+  <script src="js/app.js?v=co1"></script>
+</body>
+</html>

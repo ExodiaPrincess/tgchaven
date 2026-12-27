@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prismatic Games | Booster Boxes e Acessórios TCG</title>
+  <meta name="description" content="Booster boxes seladas de fábrica e acessórios de Riftbound, Magic: The Gathering, Pokémon, One Piece e Disney Lorcana." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=co1" />
+</head>
+<body>
+  <script src="js/layout.js?v=co1"></script>
+  <script>LAYOUT.print("header")</script>
+
+  <main>
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__light"></div>
+        <div class="sparkles" id="sparkles"></div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__star">✦</span> Riftbound · Magic · Pokémon · One Piece · Lorcana</p>
+          <h1 class="hero__title">Abre algo<br /><span class="prism-text">lendário.</span></h1>
+          <p class="hero__sub">Booster boxes seladas de fábrica, acessórios de torneio e uma mesa à tua espera todas as semanas. Feito por jogadores, para jogadores.</p>
+          <div class="hero__ctas">
+            <a href="#boosters" class="btn btn--prism">Ver booster boxes<svg class="btn__ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a href="#preorders" class="btn btn--ghost">Ver pré-vendas</a>
+          </div>
+          <ul class="hero__stats">
+            <li><strong>24h</strong><span>envio</span></li>
+            <li><strong>100%</strong><span>selado e autêntico</span></li>
+            <li><strong>5×</strong><span>eventos por semana</span></li>
+          </ul>
+        </div>
+
+        <div class="stage" id="heroStage" aria-label="Booster boxes em destaque"></div>
+      </div>
+    </section>
+
+    <!-- ============ Game tiles ============ -->
+    <section class="games container" aria-label="Comprar por jogo">
+      <div id="gameTiles" class="games__grid"></div>
+    </section>
+
+    <!-- ============ Booster boxes ============ -->
+    <section class="section container" id="boosters">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Produto selado</p>
+          <h2 class="section__title">Booster Boxes</h2>
+        </div>
+        <div class="toolbar">
+          <nav class="chips" id="gameChips" aria-label="Comprar por jogo"></nav>
+          <label class="select">
+            <span class="sr-only">Ordenar</span>
+            <select data-sort="boxes"></select>
+          </label>
+        </div>
+      </div>
+      <div class="kind-tabs" id="kindTabs"></div>
+      <div class="grid" id="boosterGrid"></div>
+      <p class="gear-more"><a href="shop.html">Ver todos os produtos</a></p>
+    </section>
+
+    <!-- ============ Spotlight / countdown ============ -->
+    <section class="container">
+      <div class="spotlight" id="spotlight"></div>
+    </section>
+
+    <!-- ============ Accessories ============ -->
+    <section class="section container" id="gear">
+      <div class="section__head">
+        <div>
+          <p class="eyebrow">✦ Protege e joga</p>
+          <h2 class="section__title">Equipa-te</h2>
+        </div>
+        <nav class="chips" id="gearTabs" aria-label="Acessórios por tipo"></nav>
+      </div>
+      <div class="grid grid--gear" id="gearGrid"></div>
+    </section>
+
+    <!-- ============ Play / events ============ -->
+    <section class="section container" id="play">
+      <div class="play">
+        <div class="play__copy">
+          <p class="eyebrow">✦ Eventos na loja</p>
+          <h2 class="section__title">Puxa uma cadeira.</h2>
+          <p class="muted">As nossas mesas estão abertas cinco dias por semana. Draft, constructed, Commander e Liga Pokémon. Todos os níveis são bem-vindos e temos decks para emprestar.</p>
+          <div class="play__perks">
+            <div><strong>Prémios</strong><span>Booster packs para os melhores classificados em cada evento</span></div>
+            <div><strong>Decks emprestados</strong><span>Nunca jogaste? Pede um deck emprestado e aprende à mesa</span></div>
+            <div><strong>Crédito na loja</strong><span>Ganha crédito em cada inscrição num evento</span></div>
+          </div>
+        </div>
+        <ol class="schedule" id="schedule"></ol>
+      </div>
+    </section>
+
+    <script>LAYOUT.print("promises")</script>
+  </main>
+
+  <script>LAYOUT.print("footer")</script>
+
+  <script src="js/data.js?v=co1"></script>
+  <script src="js/app.js?v=co1"></script>
+</body>
+</html>
