@@ -8,6 +8,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const byId = Object.fromEntries(S.products.map((p) => [p.id, p]));
+  const shown = (id) => (byId[id] && !byId[id].off ? byId[id] : null);       // null when hidden on the stock page
   const money = new Intl.NumberFormat(S.locale, { style: "currency", currency: S.currency });
   const fmt = (n) => money.format(n);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -356,7 +357,9 @@
     const label = { preorder: "Pré-venda", hot: "Em alta", new: "Novo", sale: "Promoção" }[p.badge];
     return `<span class="badge badge--${p.badge}">${label}</span>`;
   }
+  const soldOut = (p) => p.stock <= 0;
   function stockHTML(p) {
+    if (soldOut(p)) return `<span class="stock stock--out">Esgotado</span>`;
     if (p.badge === "preorder") return `<span class="stock stock--pre">Lançamento: ${esc(p.release || "brevemente")}</span>`;
     if (p.stock <= 5) return `<span class="stock stock--low">${p.stock === 1 ? "Resta apenas 1" : `Restam apenas ${p.stock}`}</span>`;
     return `<span class="stock">Em stock · envio em 24h</span>`;
@@ -386,7 +389,7 @@
           ${stockHTML(p)}
           <div class="pc__row">
             ${priceHTML(p)}
-            <button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${esc(p.name)} ao carrinho">${ICON.plus}</button>
+            <button class="add-btn" data-add="${p.id}" aria-label="${soldOut(p) ? "Esgotado" : "Adicionar ao carrinho"}: ${esc(p.name)}"${soldOut(p) ? " disabled" : ""}>${ICON.plus}</button>
           </div>
         </div>
       </article>`;
@@ -412,6 +415,24 @@
     try { localStorage.setItem("pg-cart", JSON.stringify(state.cart)); } catch { /* storage unavailable */ }
   }
 
+  /** Prices and stock saved on the stock page (admin.html) replace the ones in data.js; the cart follows. */
+  function applyStock(rows) {
+    rows.forEach((r) => {
+      const p = byId[r.id];
+      if (!p) return;
+      p.price = Number(r.price); p.stock = r.stock; p.off = !r.visible;
+      if (p.compare <= p.price) delete p.compare;
+    });
+    S.products.splice(0, S.products.length, ...S.products.filter((p) => !p.off));
+    const before = cartQty();
+    state.cart.forEach((l) => { l.qty = byId[l.id].off ? 0 : Math.min(l.qty, byId[l.id].stock); });
+    state.cart = state.cart.filter((l) => l.qty > 0);
+    if (cartQty() < before) {
+      saveCart();
+      toast(`<span><b>Atualizámos o teu carrinho</b><br><span class="muted">Alguns artigos já não têm stock suficiente.</span></span><button data-open="cart">Ver carrinho</button>`);
+    }
+  }
+
   /* ================================================================= HERO */
   function renderHero() {
     const stage = $("#heroStage");
@@ -427,7 +448,7 @@
     const fit = innerWidth > 960 ? Math.min(1, innerWidth / 1440) : 1;
     const pageSpots = [{ x: l, y: "49%", sc: 0.98 * fit }, { y: "55%", sc: 1.05 * fit }, { x: r, y: "49%", sc: 0.98 * fit }];
     const ids = PAGE ? S.games[PAGE].hero : GEAR_PAGE ? S.heroGear : ["pkm-phantasmal", "rb-radiance", "mtg-strix-play"];
-    const picks = ids.map((id, i) => ({ id, ...spots[i], ...(!HOME && pageSpots[i]) })).filter((o) => byId[o.id]);
+    const picks = ids.map((id, i) => ({ id, ...spots[i], ...(!HOME && pageSpots[i]) })).filter((o) => shown(o.id));
     stage.innerHTML = `<div class="stage__inner">
       <div class="stage__floor"></div>
       ${picks.map((o) => spinnerHTML(byId[o.id], o)).join("")}
@@ -461,7 +482,8 @@
     if (!$("#gameTiles")) return;
     const tiles = GAMES.filter((g) => g !== PAGE).map((g) => {
       const G = S.games[g];
-      const sample = S.products.find((p) => p.game === g && p.cat === "booster" && p.badge !== "preorder");
+      const sample = S.products.find((p) => p.game === g && p.cat === "booster" && p.badge !== "preorder") || S.products.find((p) => p.game === g);
+      if (!sample) return "";
       const count = S.products.filter((p) => p.game === g).length;
       return `<a class="gtile" style="${vars(G.art)}" href="${G.page}">
         <div class="gtile__box">${objectHTML(sample, (([w, h]) => Math.min(0.55, 120 / h, 125 / w))(objSize(sample)))}</div>
@@ -499,7 +521,7 @@
     if (!HOME) return;
     // front page: a short selection; each game's full range is on its own page
     const lists = {
-      featured: S.featured.map((id) => byId[id]).filter(Boolean),
+      featured: S.featured.map(shown).filter(Boolean),
       preorder: S.products.filter((p) => p.badge === "preorder"),
     };
     $("#gameChips").innerHTML = GAMES.map((g) => `<a class="chip" href="${S.games[g].page}">${esc(gameShort(g))}</a>`).join("");
@@ -539,7 +561,7 @@
     if (HOME) {                                                              // front page: a short selection, the rest is on accessories.html
       $("#gearTabs").innerHTML = [["Todos os acessórios", "accessories.html"], ...GEAR.map((c) => [S.categories[c].short, `accessories.html#gear-${c}`])]
         .map(([l, href]) => `<a class="chip" href="${href}">${l}</a>`).join("");
-      return fillGrid("#gearGrid", S.featuredGear.map((id) => byId[id]).filter(Boolean));
+      return fillGrid("#gearGrid", S.featuredGear.map(shown).filter(Boolean));
     }
     if (GEAR_PAGE) {
       $("#gearGames").innerHTML = [["", "Todos os jogos"], ...GAMES.map((g) => [g, gameShort(g)])].map(([v, l]) =>
@@ -575,7 +597,7 @@
     const terms = (real.length ? real : typed).map((t) => (t.length > 3 ? t.replace(/s$/, "") : t));
     if (!terms.length) return S.products;
     const phrase = terms.join(" "), exact = (e) => (terms.length > 1 && [e.name, e.about].some((f) => f.join(" ").includes(phrase)) ? 4 : 0);
-    const find = (fields) => INDEX
+    const find = (fields) => INDEX.filter((e) => !e.p.off)
       .map((e) => ({ p: e.p, score: terms.reduce((sum, t) => {
         const at = fields.findIndex((f) => e[f].some((w) => w.startsWith(t)));
         return sum < 0 || at < 0 ? -1 : sum + 3 - at + (fields.some((f) => e[f].includes(t)) ? 2 : 0);      // whole words beat beginnings of words
@@ -673,10 +695,11 @@
   let countdownTimer;
   function renderSpotlight() {
     const sp = S.spotlight;
-    const p = byId[sp.productId];
+    const p = shown(sp.productId);
     const el = $("#spotlight");
-    if (!p || !el || (PAGE && p.game !== PAGE)) return;
-    el.parentElement.hidden = false;
+    if (!el) return;
+    el.parentElement.hidden = !p || !!(PAGE && p.game !== PAGE);
+    if (el.parentElement.hidden) return;
     el.setAttribute("style", vars(art(p)));
     el.innerHTML = `
       <div class="spotlight__stage">${spinnerHTML(p, { scale: 1.15, spin: 20 })}</div>
@@ -686,7 +709,7 @@
         <p>${esc(sp.text)}</p>
         <div class="countdown" id="countdown" aria-label="Tempo até ao lançamento"></div>
         <div class="spotlight__actions">
-          <button class="btn btn--gold" data-add="${p.id}">Pré-encomendar</button>
+          <button class="btn btn--gold" data-add="${p.id}"${soldOut(p) ? " disabled" : ""}>${soldOut(p) ? "Esgotado" : "Pré-encomendar"}</button>
           <div class="spotlight__price">${fmt(p.price)}<small>${p.packs} packs · ${fmt(perPack(p))} / pack</small></div>
         </div>
       </div>`;
@@ -739,7 +762,7 @@
   };
   const count = (f) => S.products.filter(f).length;
   const gearLinks = (g, page) => GEAR.map((c) => [S.categories[c].short, `${page}#gear-${c}`, gearOf(g).filter((p) => p.cat === c).length]).filter((l) => l[2]);
-  const MENU = [
+  const menu = () => [
     ...GAMES.map((g) => {
       const page = S.games[g].page;
       const boxes = (BOX_LINKS[g] || [["Booster Boxes", "boosters", "booster"]])
@@ -750,19 +773,19 @@
   ];
 
   function renderMenus() {
-    const feat = byId[S.spotlight.productId];
+    const feat = shown(S.spotlight.productId);
     $("#mega").innerHTML =
-      MENU.map((col) => `<div class="mega__col">
+      menu().map((col) => `<div class="mega__col">
         <h5><a href="${col.href}">${esc(col.title)}</a></h5>
         ${col.links.map(([l, href, n]) => `<a href="${href}">${esc(l)}<small>${n}</small></a>`).join("")}
-      </div>`).join("") +
+      </div>`).join("") + (!feat ? "" :
       `<div class="mega__feature" style="${vars(art(feat))};background:radial-gradient(circle at 70% 30%, color-mix(in srgb, ${art(feat).c3} 40%, transparent), transparent 60%), linear-gradient(160deg, ${art(feat).c2}, ${art(feat).c1})">
         <div class="mini-stage">${spinnerHTML(feat, { scale: 0.5, x: "50%", y: "50%", spin: 16 })}</div>
         <p class="eyebrow" style="position:relative;margin-bottom:6px">✦ Pré-venda</p>
         <h6>${esc(S.spotlight.title)}</h6>
         <p>${p0(feat)}</p>
         <button class="btn btn--prism" data-quick="${feat.id}">Ver caixa</button>
-      </div>`;
+      </div>`);
 
     $("#mobileNav").innerHTML =
       `<h6>Jogos</h6>
@@ -812,9 +835,10 @@
 
   function addToCart(id, qty = 1, btn) {
     const p = byId[id];
-    if (!p) return;
+    if (!p || soldOut(p)) return;
     const line = state.cart.find((l) => l.id === id);
-    const max = p.stock || 99;
+    const max = p.stock;
+    if (line && line.qty >= max) { toast(`<span><b>Já tens todas as unidades disponíveis</b><br><span class="muted">${esc(p.name)}</span></span><button data-open="cart">Ver carrinho</button>`); return; }
     if (line) line.qty = Math.min(max, line.qty + qty);
     else state.cart.push({ id, qty: Math.min(max, qty) });
     saveCart();
@@ -829,7 +853,7 @@
   function setQty(id, qty) {
     const line = state.cart.find((l) => l.id === id);
     if (!line) return;
-    line.qty = Math.max(0, Math.min(byId[id].stock || 99, qty));
+    line.qty = Math.max(0, Math.min(byId[id].stock, qty));
     if (!line.qty) state.cart = state.cart.filter((l) => l !== line);
     saveCart();
     renderCart();
@@ -883,7 +907,7 @@
   /* =========================================================== QUICK VIEW */
   let qvQty = 1;
   function openQuick(id) {
-    const p = byId[id];
+    const p = shown(id);
     if (!p) return;
     qvQty = 1;
     const box = p.render || hasFaces(p) || (isBoxShaped(p) && !p.img);
@@ -892,7 +916,7 @@
       : mediaHTML(p);
     const specs = p.packs
       ? [["Packs por caixa", p.packs], ["Cartas por pack", p.cards], ["Total de cartas", p.packs * p.cards], ["Preço por pack", fmt(perPack(p))]]
-      : [["Categoria", S.categories[p.cat].name], ["Formato", p.kind], ["Jogo", S.games[p.game].name], ["Disponibilidade", p.badge === "preorder" ? "Pré-venda" : p.stock > 5 ? "Em stock" : `Restam ${p.stock}`]];
+      : [["Categoria", S.categories[p.cat].name], ["Formato", p.kind], ["Jogo", S.games[p.game].name], ["Disponibilidade", soldOut(p) ? "Esgotado" : p.badge === "preorder" ? "Pré-venda" : p.stock > 5 ? "Em stock" : `Restam ${p.stock}`]];
     if (p.release) specs.push(["Lançamento", p.release]);
 
     $("#quickviewCard").setAttribute("style", vars(art(p)));
@@ -912,7 +936,7 @@
             <span id="qvQty">1</span>
             <button data-qvqty="1" aria-label="Aumentar">${ICON.plus.replace("<svg", '<svg width="16" height="16"')}</button>
           </div>
-          <button class="btn btn--prism" data-qvadd="${p.id}">${p.badge === "preorder" ? "Pré-encomendar" : "Adicionar ao carrinho"} · ${fmt(p.price)}</button>
+          <button class="btn btn--prism" data-qvadd="${p.id}"${soldOut(p) ? " disabled" : ""}>${soldOut(p) ? "Esgotado" : `${p.badge === "preorder" ? "Pré-encomendar" : "Adicionar ao carrinho"} · ${fmt(p.price)}`}</button>
         </div>
         <div class="qv__notes">
           <span>${ICON.shield} Selado de fábrica, de distribuidores oficiais</span>
@@ -1011,7 +1035,7 @@
     if (d.quick) { e.preventDefault(); openQuick(d.quick); return; }
     if (d.qvqty) {
       const p = byId[$("[data-qvadd]").dataset.qvadd];
-      qvQty = Math.max(1, Math.min(p.stock || 99, qvQty + Number(d.qvqty)));
+      qvQty = Math.max(1, Math.min(p.stock, qvQty + Number(d.qvqty)));
       $("#qvQty").textContent = qvQty;
       return;
     }
@@ -1148,7 +1172,10 @@
   onScroll();
   // Render as soon as images are ready; on a slow network render after 1.5s and swap photos in when they land.
   const fallback = setTimeout(renderAll, 1500);
-  preloadBoxImages().then(() => { clearTimeout(fallback); renderAll(); });
+  const live = window.STOCK && STOCK.ready
+    ? STOCK.load().then(applyStock).catch((e) => console.warn("[Prismatic] Live stock unavailable, using data.js.", e))
+    : null;
+  Promise.all([preloadBoxImages(), live]).then(() => { clearTimeout(fallback); renderAll(); });
   // stop the moving parts (hero boxes, sparkles, spotlight…) while they're scrolled out of view
   const offscreen = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-offscreen", !e.isIntersecting)));
   $$(".announce, main > section").forEach((el) => offscreen.observe(el));

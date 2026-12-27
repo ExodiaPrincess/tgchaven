@@ -1,0 +1,55 @@
+/* Private stock page (admin.html). Colours and buttons come from styles.css. */
+.ad-top { border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.ad-top__in { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.ad-top img { height: 46px; width: auto; }
+.ad { padding: 32px 0 140px; }
+.ad h1 { margin: 0 0 6px; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+.ad-link { color: var(--muted); font-weight: 600; font-size: 14px; padding: 10px 4px; }
+.ad-link:hover { color: var(--gold); }
+
+.ad-card { width: min(420px, 100%); margin: 6vh auto 0; padding: 28px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius); display: grid; gap: 16px; }
+.ad-card p { margin: 0; }
+.ad-card label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.ad-error { color: #ff8a8a; font-size: 14px; }
+.ad-input { width: 100%; height: 46px; padding: 0 14px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 8px; color: var(--text); font-size: 16px; }
+.ad-input:focus { outline: none; border-color: var(--gold); }
+.ad-input[aria-invalid="true"] { border-color: #ff6b6b; }
+
+.ad-tools { display: flex; gap: 12px; margin: 22px 0 12px; }
+.ad .chips { display: inline-flex; max-width: 100%; margin-bottom: 16px; }
+.chip small { font-size: 11px; opacity: .7; }
+
+.ad-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 120px 172px 92px 84px; align-items: center; gap: 18px; padding: 14px 16px; border: 1px solid transparent; border-bottom-color: var(--line); }
+.ad-row.is-changed { border-color: var(--purple); border-radius: 10px; background: rgba(191, 0, 255, .07); }
+.ad-row img { width: 56px; height: 56px; object-fit: contain; }
+.ad-row h2 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; }
+.ad-row p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.ad-tag { margin-left: 4px; color: var(--gold); font-weight: 600; }
+.ad-field { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.ad-step { display: grid; grid-template-columns: 44px 1fr 44px; gap: 4px; }
+.ad-step .ad-input { text-align: center; padding: 0 4px; }
+.ad-step button { height: 46px; border-radius: 8px; background: var(--surface-2); font-size: 20px; line-height: 1; }
+.ad-step button:hover { background: var(--charcoal); color: var(--gold); }
+.ad-check { display: flex; align-items: center; gap: 8px; font-size: 14px; min-height: 44px; cursor: pointer; }
+.ad-check input { width: 20px; height: 20px; accent-color: var(--green); }
+
+.ad-save { position: fixed; inset: auto 0 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line-2); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
+.ad-save__in { display: flex; align-items: center; gap: 18px; }
+.ad-save__in span { flex: 1; font-weight: 600; font-size: 14px; }
+.ad-note { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 30; width: max-content; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 10px; background: var(--text); color: #000; font-weight: 600; font-size: 14px; }
+.ad-note.is-bad { background: #ff8a8a; }
+
+@media (max-width: 860px) {
+  .ad-row { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; padding: 16px 10px; }
+  .ad-row img { width: 48px; height: 48px; }
+  .ad-row__name { grid-column: 2 / -1; }
+  .ad-price { grid-column: 1 / 3; }
+  .ad-stock { width: 172px; }
+  .ad-check { grid-column: 1 / 3; }
+  .ad-row [data-confirm] { justify-self: end; }
+  .ad .chips { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ad-tools { flex-direction: column; }
+  .ad-tools .finder__field { flex: none; }
+  .ad-tools .select, .ad-tools .select select { width: 100%; }
+  .btn { padding: 0 22px; }
+}

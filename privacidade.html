@@ -9,10 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=co1" />
+  <link rel="stylesheet" href="css/styles.css?v=db1" />
 </head>
 <body data-view="privacy">
-  <script src="js/layout.js?v=co1"></script>
+  <script src="js/layout.js?v=db1"></script>
   <script>LAYOUT.print("header")</script>
 
   <main>
@@ -116,6 +116,7 @@
               <li>Prestadores de serviços de pagamento;</li>
               <li>Serviços de contabilidade e de faturação;</li>
               <li>Vercel, para o alojamento do site;</li>
+              <li>Supabase, para a base de dados de preços e stock, recebendo o endereço IP do visitante;</li>
               <li>Google Fonts, para a disponibilização do tipo de letra do site, recebendo a Google o endereço IP do visitante.</li>
             </ul>
             <p>Os prestadores que tratem dados por conta da Prismatic Games apenas os podem utilizar para o fim para o qual foram contratados e estão obrigados a mantê-los seguros.</p>
@@ -141,7 +142,7 @@
 
           <section id="transferencia">
             <h2>11. Transferência internacional</h2>
-            <p>Alguns fornecedores, como a Vercel e a Google, podem tratar dados fora da União Europeia, incluindo nos Estados Unidos da América. Essas transferências devem respeitar as garantias previstas no RGPD, designadamente uma decisão de adequação ou as cláusulas contratuais-tipo aprovadas pela Comissão Europeia.</p>
+            <p>Alguns fornecedores, como a Vercel, a Supabase e a Google, podem tratar dados fora da União Europeia, incluindo nos Estados Unidos da América. Essas transferências devem respeitar as garantias previstas no RGPD, designadamente uma decisão de adequação ou as cláusulas contratuais-tipo aprovadas pela Comissão Europeia.</p>
           </section>
 
           <section id="ligacoes">
@@ -177,7 +178,8 @@
 
   <script>LAYOUT.print("footer")</script>
 
-  <script src="js/data.js?v=co1"></script>
-  <script src="js/app.js?v=co1"></script>
+  <script src="js/data.js?v=db1"></script>
+  <script src="js/stock.js?v=db1"></script>
+  <script src="js/app.js?v=db1"></script>
 </body>
 </html>

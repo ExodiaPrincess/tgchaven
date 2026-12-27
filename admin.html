@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <!-- only this site's own scripts run here, and it only talks to the shop's database -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'self'; base-uri 'none'" />
+  <title>Stock e preços | Prismatic Games</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=db1" />
+  <link rel="stylesheet" href="css/admin.css?v=db1" />
+</head>
+<body>
+  <header class="ad-top">
+    <div class="container ad-top__in">
+      <a href="index.html" aria-label="Ver a loja"><img src="assets/logo.webp" alt="Prismatic Games" height="46" /></a>
+      <button class="ad-link" id="logout" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main class="container ad">
+    <!-- not connected to the database yet -->
+    <section class="ad-card" id="setup" hidden>
+      <h1>Falta ligar a base de dados</h1>
+      <p class="muted">Esta página só funciona depois de o endereço e a chave da base de dados estarem em <b>js/stock.js</b>.</p>
+    </section>
+
+    <form class="ad-card" id="login" hidden>
+      <h1>Stock e preços</h1>
+      <p class="muted">Área reservada à loja.</p>
+      <label>Email<input class="ad-input" type="email" name="email" autocomplete="username" required /></label>
+      <label>Palavra-passe<input class="ad-input" type="password" name="password" autocomplete="current-password" required /></label>
+      <p class="ad-error" id="loginError" role="alert" hidden></p>
+      <button class="btn btn--prism btn--block">Entrar</button>
+    </form>
+
+    <section id="panel" hidden>
+      <h1>Stock e preços</h1>
+      <p class="muted" id="intro"></p>
+      <div class="ad-tools">
+        <label class="finder__field"><span class="sr-only">Procurar produto</span><input id="q" type="search" placeholder="Procurar produto" autocomplete="off" /></label>
+        <label class="select"><span class="sr-only">Jogo</span><select id="game"></select></label>
+      </div>
+      <div class="chips" id="filters"></div>
+      <div id="rows"></div>
+    </section>
+  </main>
+
+  <div class="ad-save" id="saveBar" hidden>
+    <div class="container ad-save__in">
+      <span id="saveText" role="status"></span>
+      <button class="ad-link" id="undo">Anular</button>
+      <button class="btn btn--prism" id="save">Guardar</button>
+    </div>
+  </div>
+  <div class="ad-note" id="note" role="status" hidden></div>
+
+  <script src="js/data.js?v=db1"></script>
+  <script src="js/stock.js?v=db1"></script>
+  <script src="js/admin.js?v=db1"></script>
+</body>
+</html>
