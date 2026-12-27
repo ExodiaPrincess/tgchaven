@@ -792,6 +792,9 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .price { display: flex; flex-direction: column; }
 .price strong { font-family: var(--f-label); font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
 .price s { color: var(--muted); font-size: 13px; margin-left: 6px; font-weight: 500; }
+.was { white-space: nowrap; }
+.cut { display: inline-block; margin-left: 6px; padding: 3px 5px; border-radius: 4px; background: var(--green); color: #000; font-family: var(--f-label); font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0; vertical-align: middle; }
+.sr__price .cut { margin: 0 8px 0 0; }
 .price small { color: var(--muted); font-size: 12px; }
 .add-btn {
   --cut: 11px; width: 46px; height: 46px; flex: none;
@@ -1235,7 +1238,9 @@ body.is-locked { overflow: hidden; }
   .pc__name { font-size: 15px; }
   .price strong { font-size: 16px; }
   .price { min-width: 0; }
-  .price s, .price del { display: block; margin-left: 0; }      /* old price under the new one, so the add button fits */
+  .price .was { display: block; white-space: normal; }      /* old price under the new one, so the add button fits */
+  .price s { margin-left: 0; font-size: 12px; }
+  .price .cut { margin-left: 5px; padding: 2px 4px; font-size: 10px; }
   .add-btn { --cut: 10px; width: 40px; height: 40px; }
   .pc__game { display: none; }
   .r-mat .mat-word { font-size: 11px; }

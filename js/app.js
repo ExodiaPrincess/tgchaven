@@ -355,8 +355,7 @@
   function badgeHTML(p) {
     if (!p.badge) return "";
     const label = { preorder: "Pré-venda", hot: "Em alta", new: "Novo", sale: "Promoção" }[p.badge];
-    const off = p.compare ? ` −${Math.round((1 - p.price / p.compare) * 100)}%` : "";
-    return `<span class="badge badge--${p.badge}">${label}${off}</span>`;
+    return `<span class="badge badge--${p.badge}">${label}</span>`;
   }
   const soldOut = (p) => p.stock <= 0;
   function stockHTML(p) {
@@ -365,7 +364,9 @@
     if (p.stock <= 5) return `<span class="stock stock--low">${p.stock === 1 ? "Resta apenas 1" : `Restam apenas ${p.stock}`}</span>`;
     return `<span class="stock">Em stock · envio em 24h</span>`;
   }
-  const wasHTML = (p) => (p.compare ? `<s><span class="sr-only">Preço anterior: </span>${fmt(p.compare)}</s>` : "");
+  /** Next to a reduced price: the normal price struck through and the % off. */
+  const cutHTML = (p) => (p.compare ? `<b class="cut"><span class="sr-only">Desconto: </span>−${p.cut}%</b>` : "");
+  const wasHTML = (p) => (p.compare ? `<span class="was"><s><span class="sr-only">Preço anterior: </span>${fmt(p.compare)}</s>${cutHTML(p)}</span>` : "");
   function priceHTML(p) {
     const pp = perPack(p);
     return `<div class="price">
@@ -426,7 +427,7 @@
       p.price = STOCK.final(full, r.discount); p.stock = r.stock; p.off = !r.visible;
       delete p.compare;
       if (p.badge === "sale") delete p.badge;
-      if (p.price < full) { p.compare = full; if (p.badge !== "preorder") p.badge = "sale"; }
+      if (p.price < full) { p.compare = full; p.cut = r.discount; if (p.badge !== "preorder") p.badge = "sale"; }
     });
     INDEX = searchIndex();      // so that searching "promoção" finds today's discounts
     S.products.splice(0, S.products.length, ...S.products.filter((p) => !p.off));
@@ -647,7 +648,7 @@
     history.replaceState(null, "", shopURL({ ...shop, sort: state.sort.shop }));
   }
 
-  const resultHTML = (p) => `<button type="button" class="sr" data-quick="${p.id}">${thumbHTML(p)}<span><span class="sr__name">${esc(p.name)}</span><br><span class="sr__meta">${esc(p.kind)}</span></span><span class="sr__price">${fmt(p.price)}</span></button>`;
+  const resultHTML = (p) => `<button type="button" class="sr" data-quick="${p.id}">${thumbHTML(p)}<span><span class="sr__name">${esc(p.name)}</span><br><span class="sr__meta">${esc(p.kind)}</span></span><span class="sr__price">${cutHTML(p)}${fmt(p.price)}</span></button>`;
 
   /** Each product list has its own sort menu: boxes, gear, or shop (all products). */
   function setupSorting() {
