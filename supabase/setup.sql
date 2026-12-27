@@ -15,6 +15,9 @@ create table if not exists public.inventory (
   visible     boolean not null default true,
   updated_at  timestamptz not null default now()
 );
+-- Percentage taken off the price; 0 = no discount.
+alter table public.inventory
+  add column if not exists discount smallint not null default 0 check (discount between 0 and 90);
 
 -- Who may change it. Having a login is not enough: the person must be on this list.
 create table if not exists public.admins (

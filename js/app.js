@@ -355,7 +355,8 @@
   function badgeHTML(p) {
     if (!p.badge) return "";
     const label = { preorder: "Pré-venda", hot: "Em alta", new: "Novo", sale: "Promoção" }[p.badge];
-    return `<span class="badge badge--${p.badge}">${label}</span>`;
+    const off = p.compare ? ` −${Math.round((1 - p.price / p.compare) * 100)}%` : "";
+    return `<span class="badge badge--${p.badge}">${label}${off}</span>`;
   }
   const soldOut = (p) => p.stock <= 0;
   function stockHTML(p) {
@@ -364,10 +365,11 @@
     if (p.stock <= 5) return `<span class="stock stock--low">${p.stock === 1 ? "Resta apenas 1" : `Restam apenas ${p.stock}`}</span>`;
     return `<span class="stock">Em stock · envio em 24h</span>`;
   }
+  const wasHTML = (p) => (p.compare ? `<s><span class="sr-only">Preço anterior: </span>${fmt(p.compare)}</s>` : "");
   function priceHTML(p) {
     const pp = perPack(p);
     return `<div class="price">
-      <strong>${fmt(p.price)}${p.compare ? `<s>${fmt(p.compare)}</s>` : ""}</strong>
+      <strong>${fmt(p.price)}${wasHTML(p)}</strong>
       ${pp ? `<small>${fmt(pp)} / pack</small>` : `<small>${esc(p.kind)}</small>`}
     </div>`;
   }
@@ -420,9 +422,13 @@
     rows.forEach((r) => {
       const p = byId[r.id];
       if (!p) return;
-      p.price = Number(r.price); p.stock = r.stock; p.off = !r.visible;
-      if (p.compare <= p.price) delete p.compare;
+      const full = Number(r.price);
+      p.price = STOCK.final(full, r.discount); p.stock = r.stock; p.off = !r.visible;
+      delete p.compare;
+      if (p.badge === "sale") delete p.badge;
+      if (p.price < full) { p.compare = full; if (p.badge !== "preorder") p.badge = "sale"; }
     });
+    INDEX = searchIndex();      // so that searching "promoção" finds today's discounts
     S.products.splice(0, S.products.length, ...S.products.filter((p) => !p.off));
     const before = cartQty();
     state.cart.forEach((l) => { l.qty = byId[l.id].off ? 0 : Math.min(l.qty, byId[l.id].stock); });
@@ -585,12 +591,13 @@
   };
   const ALSO_BADGE = { preorder: "pre venda encomenda order preorder", sale: "promocao desconto saldo sale", new: "novo novidade new" };
   const SMALL = new Set("a o e de do da dos das para com the of and for".split(" "));      // "playmat do pikachu" = "playmat pikachu"
-  const INDEX = S.products.map((p) => ({
+  const searchIndex = () => S.products.map((p) => ({
     p,
     name: words(p.name),
-    about: words([GEAR.includes(p.cat) ? "" : p.kind, p.set, p.game, S.games[p.game].name, S.categories[p.cat].short, ALSO[p.cat], ALSO_BADGE[p.badge] || "", p.id, p.id.replace(/\W/g, ""), /Elite Trainer/.test(p.kind) ? "etb" : ""].join(" ")),
+    about: words([GEAR.includes(p.cat) ? "" : p.kind, p.set, p.game, S.games[p.game].name, S.categories[p.cat].short, ALSO[p.cat], ALSO_BADGE[p.badge] || "", p.compare ? ALSO_BADGE.sale : "", p.id, p.id.replace(/\W/g, ""), /Elite Trainer/.test(p.kind) ? "etb" : ""].join(" ")),
     desc: words(`${p.desc || ""} ${p.kind}`),
   }));
+  let INDEX = searchIndex();
   /** Every word typed must start a word of the product; best matches first. "sleeve", "sleeves", "pokemon" and "Pokémon" all work. */
   function searchProducts(q) {
     const typed = words(q), real = typed.filter((t) => !SMALL.has(t));
@@ -710,7 +717,7 @@
         <div class="countdown" id="countdown" aria-label="Tempo até ao lançamento"></div>
         <div class="spotlight__actions">
           <button class="btn btn--gold" data-add="${p.id}"${soldOut(p) ? " disabled" : ""}>${soldOut(p) ? "Esgotado" : "Pré-encomendar"}</button>
-          <div class="spotlight__price">${fmt(p.price)}<small>${p.packs} packs · ${fmt(perPack(p))} / pack</small></div>
+          <div class="spotlight__price">${fmt(p.price)}${wasHTML(p)}<small>${p.packs} packs · ${fmt(perPack(p))} / pack</small></div>
         </div>
       </div>`;
     const target = new Date(sp.date).getTime();
@@ -926,7 +933,7 @@
       <div class="qv__info">
         <div class="qv__tag">${badgeHTML(p)}<span>${esc(S.games[p.game].name)}</span></div>
         <h2>${esc(p.name)}</h2>
-        <div class="qv__price"><strong>${fmt(p.price)}</strong>${p.compare ? `<s>${fmt(p.compare)}</s>` : ""}${p.packs ? `<small>${fmt(perPack(p))} por pack</small>` : ""}</div>
+        <div class="qv__price"><strong>${fmt(p.price)}</strong>${wasHTML(p)}${p.packs ? `<small>${fmt(perPack(p))} por pack</small>` : ""}</div>
         ${stockHTML(p)}
         <p class="muted" style="margin:0">${esc(p.desc || "")}</p>
         <dl class="specs">${specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>

@@ -185,7 +185,7 @@ window.STORE = {
       art: { c1: "#1d1013", c2: "#5e1f26", c3: "#e9a07a", acc: "#f08a2e" },
       desc: "O segundo set de Riftbound. 24 booster packs, perfeitos para drafts ou para ir atrás dos campeões overnumbered." },
     { id: "rb-origins", game: "riftbound", cat: "booster", set: "Origins", name: "Riftbound Origins Booster Display",
-      kind: "Booster Display", packs: 24, cards: 14, price: 109.9, compare: 124.9, badge: "sale", stock: 22,
+      kind: "Booster Display", packs: 24, cards: 14, price: 109.9, stock: 22,
       // Riot only shows Origins from the front: its sides and back are built from the front art
       faces: {
         front: "assets/products/rb-origins/front.webp", left: "assets/products/rb-origins/left.webp", right: "assets/products/rb-origins/right.webp",
@@ -241,7 +241,7 @@ window.STORE = {
       art: { c1: "#1a0d06", c2: "#7a2c10", c3: "#ffb347", acc: "#7fe3ff" },
       desc: "Universes Beyond encontra as quatro nações. 30 Play Boosters." },
     { id: "mtg-eoe-coll", game: "mtg", cat: "booster", set: "Edge of Eternities", name: "MTG Edge of Eternities Collector Booster Box",
-      kind: "Collector Booster Box", packs: 12, cards: 15, price: 289.9, compare: 319.9, badge: "sale", stock: 6,
+      kind: "Collector Booster Box", packs: 12, cards: 15, price: 289.9, stock: 6,
       // 3D model unwrapped from Wizards' official WPN product shots
       faces: {
         front: "assets/products/mtg-eoe-collector/front.webp", left: "assets/products/mtg-eoe-collector/left.webp", right: "assets/products/mtg-eoe-collector/right.webp",

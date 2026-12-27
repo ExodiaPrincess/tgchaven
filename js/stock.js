@@ -12,13 +12,15 @@ window.STOCK = (() => {
 
   const ready = !!(url && key) && !/^sb_secret_/.test(key);
 
-  /** All saved rows: [{ id, price, stock, visible, updated_at }]. */
+  /** All saved rows: [{ id, price, stock, visible, discount, updated_at }]. */
   async function load() {
-    const res = await fetch(`${url}/rest/v1/inventory?select=id,price,stock,visible,updated_at`, {
+    const res = await fetch(`${url}/rest/v1/inventory?select=*`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` }, cache: "no-store",
     });
     if (!res.ok) throw new Error(`Stock: ${res.status}`);
     return res.json();
   }
-  return { url, key, ready, load };
+  /** What the customer pays: the price less the discount, to the cent. */
+  const final = (price, discount) => Math.round(Math.round(price * 100) * (100 - (discount || 0)) / 100) / 100;
+  return { url, key, ready, load, final };
 })();
