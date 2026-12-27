@@ -490,7 +490,7 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 /* accessories with their own shape: playmat, zip album, soft pack */
 .box3d.is-shape > i { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); background-repeat: no-repeat; background-size: 100% 100%; }
 .box3d.is-mat > i { left: 50%; }
-.box3d.is-pouch > .po-edge { background: var(--base); -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
+.box3d.is-pouch > .po-edge, .box3d.is-pack > .po-edge { background: var(--base); -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
 .ci__thumb--img { background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c3) 35%, transparent), transparent 70%), var(--surface-2); }
 .ci__thumb--img img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
 
@@ -721,6 +721,8 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .gear-more { margin: 28px 0 0; color: var(--muted); font-size: 14.5px; }
 .gear-more a { color: var(--gold); font-weight: 600; }
 .gear-more a:hover { text-decoration: underline; }
+.gear-more a + a { margin-left: 26px; }
+@media (max-width: 480px) { .gear-more a { display: block; width: fit-content; } .gear-more a + a { margin: 12px 0 0; } }
 .seg button.is-active { background: var(--text); color: #000000; }
 
 /* ==========================================================================

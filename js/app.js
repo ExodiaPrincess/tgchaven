@@ -222,7 +222,20 @@
     const layers = Array.from({ length: n }, (_, i) => `<i class="po-edge" style="--m:${img};transform:translateZ(${px(-d / 2 + (i * d) / n)})"></i>`).join("");
     return shapeHTML(p, w, h, d, "pouch", `${layers}<i class="po-front" style="background-image:${img};transform:translateZ(${px(d / 2)})"></i>`);
   }
-  const SHAPES = { mat: matShape, album: albumShape, pouch: pouchShape };
+  /** Booster pack: flat crimped ends and a body that swells up in the middle. The photo is repeated on thin
+   *  sheets, each a little smaller and further forward, so the steps read as one smooth curve. */
+  function packShape(p, w, h, d) {
+    const n = w > 125 ? 9 : 5, img = cssUrl(p.faces.front), crimp = h * 0.06;      // fewer sheets on the small cards keeps scrolling light
+    let out = (w > 125 ? [1, 2, 3] : [1.2]).map((i) => `<i class="po-edge" style="--m:${img};transform:translateZ(${px(-i * 0.9)})"></i>`).join("");
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, k = 1 - Math.sqrt(1 - t * t), x = w * 0.2 * k, y = crimp + h * 0.1 * k;
+      // light from the left, shade on the right; only where the sheet is safely inside the outline
+      const lit = t > 0.35 ? `linear-gradient(97deg,rgba(255,255,255,${(0.26 * (1 - t)).toFixed(2)}),transparent 34%,transparent 62%,rgba(0,0,0,${(0.5 * (1 - t) + 0.1).toFixed(2)})),` : "";
+      out += `<i style="background-image:${lit}${img};transform:translateZ(${px((t * d) / 2)});${i ? `clip-path:inset(${px(y)} ${px(x + 1)} round ${px(4 + w * 0.12 * k)})` : ""}"></i>`;
+    }
+    return shapeHTML(p, w, h, d, "pack", out);
+  }
+  const SHAPES = { mat: matShape, album: albumShape, pouch: pouchShape, pack: packShape };
 
   /** Official angled product render (transparent PNG/WebP from the distributor).
    *  Shown as a floating object that slowly turns side to side, with a light sheen
@@ -371,13 +384,13 @@
     const pp = perPack(p);
     return `<div class="price">
       <strong>${fmt(p.price)}${wasHTML(p)}</strong>
-      ${pp ? `<small>${fmt(pp)} / pack</small>` : `<small>${esc(p.kind)}</small>`}
+      ${pp ? `<small>${fmt(pp)} / pack</small>` : `<small>${p.cat === "pack" ? "1 booster" : esc(p.kind)}</small>`}
     </div>`;
   }
 
   function cardHTML(p, i) {
-    const metaParts = p.packs ? [p.kind, `${p.packs} packs`] : [S.categories[p.cat].short];
-    const displayName = p.cat === "booster" || p.cat === "bundle" ? p.set + (p.cat === "bundle" ? ` ${p.kind}` : "") : p.name;
+    const metaParts = p.packs ? [p.kind, `${p.packs} packs`] : p.cat === "pack" ? [p.kind, `${p.cards} cartas`] : [S.categories[p.cat].short];
+    const displayName = ["booster", "bundle", "pack"].includes(p.cat) ? p.set + (p.cat === "bundle" ? ` ${p.kind}` : "") : p.name;
     return `
       <article class="pc" style="--i:${i % 4};${vars(art(p))}" data-id="${p.id}">
         <button class="pc__media" data-quick="${p.id}" aria-label="Ver ${esc(p.name)}">
@@ -546,6 +559,9 @@
     chips.innerHTML = [["", "Todas as caixas"], ...kinds.map((k) => [k.split(" ")[0], k.replace(/ Box$/, "s")])].map(([v, l]) =>
       `<button class="chip ${(state.kindMatch || "") === v ? "is-active" : ""}" data-kindmatch="${esc(v)}">${esc(l)}</button>`).join("");
     fillGrid("#boosterGrid", sortList(boxes.filter((p) => !state.kindMatch || p.kind.startsWith(state.kindMatch)), state.sort.boxes), "Ainda não há nada aqui. Volta depois da próxima reposição.");
+    const packs = own("pack");
+    $("#packs").hidden = !packs.length;
+    fillGrid("#packGrid", packs);
     const bundles = own("bundle");
     $("#bundles").hidden = !bundles.length;
     fillGrid("#bundleGrid", bundles);
@@ -587,7 +603,7 @@
   const words = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   // extra words people type that aren't in the product's name
   const ALSO = {
-    booster: "booster box boxes display caixa", bundle: "bundle deck baralho", playmat: "playmat mat tapete accessories acessorios", sleeves: "sleeves capas micas protetores accessories acessorios",
+    booster: "booster box boxes display caixa", pack: "booster pack packs individual individuais avulso solto saqueta carteira", bundle: "bundle deck baralho", playmat: "playmat mat tapete accessories acessorios", sleeves: "sleeves capas micas protetores accessories acessorios",
     deckbox: "deck box deckbox caixa baralho accessories acessorios", binder: "binder album folder pasta dossier accessories acessorios", dice: "dice dados accessories acessorios", storage: "storage arrumacao caixa accessories acessorios",
   };
   const ALSO_BADGE = { preorder: "pre venda encomenda order preorder", sale: "promocao desconto saldo sale", new: "novo novidade new" };
@@ -615,7 +631,7 @@
     return hits.length ? hits : find(["name", "about", "desc"]);            // descriptions only when nothing else fits
   }
 
-  const TYPES = [["", "Tudo"], ["booster", "Booster Boxes"], ["bundle", "Bundles e Decks"], ["gear", "Todos os acessórios"], ...["playmat", "sleeves", "deckbox", "binder", "dice", "storage"].map((c) => [c, S.categories[c].short])];
+  const TYPES = [["", "Tudo"], ["booster", "Booster Boxes"], ["pack", "Boosters individuais"], ["bundle", "Bundles e Decks"], ["gear", "Todos os acessórios"], ...["playmat", "sleeves", "deckbox", "binder", "dice", "storage"].map((c) => [c, S.categories[c].short])];
   const ofType = (p, t) => !t || p.cat === t || (t === "gear" && GEAR.includes(p.cat));
   const shop = { q: "", game: "", type: "" };
   const shopURL = (o) => {
@@ -739,11 +755,11 @@
   /* ============================================================ MEGA MENU */
   // Box links per game: [label, #address on that game's page, product type, kind]. Gear links are added by themselves.
   const BOX_LINKS = {
-    riftbound: [["Booster Displays", "boosters", "booster"], ["Starter Boxes e Decks", "bundles", "bundle"]],
-    mtg: [["Play Boosters", "boosters-play", "booster", "Play"], ["Collector Boosters", "boosters-collector", "booster", "Collector"], ["Bundles e Commander", "bundles", "bundle"]],
-    pokemon: [["Booster Boxes", "boosters", "booster"], ["ETBs e Bundles", "bundles", "bundle"]],
-    onepiece: [["Booster Boxes", "boosters", "booster"], ["Starter Decks e Sets", "bundles", "bundle"]],
-    lorcana: [["Booster Displays", "boosters", "booster"], ["Troves e Starter Sets", "bundles", "bundle"]],
+    riftbound: [["Booster Displays", "boosters", "booster"], ["Boosters individuais", "packs", "pack"], ["Starter Boxes e Decks", "bundles", "bundle"]],
+    mtg: [["Play Boosters", "boosters-play", "booster", "Play"], ["Collector Boosters", "boosters-collector", "booster", "Collector"], ["Boosters individuais", "packs", "pack"], ["Bundles e Commander", "bundles", "bundle"]],
+    pokemon: [["Booster Boxes", "boosters", "booster"], ["Boosters individuais", "packs", "pack"], ["ETBs e Bundles", "bundles", "bundle"]],
+    onepiece: [["Booster Boxes", "boosters", "booster"], ["Boosters individuais", "packs", "pack"], ["Starter Decks e Sets", "bundles", "bundle"]],
+    lorcana: [["Booster Displays", "boosters", "booster"], ["Boosters individuais", "packs", "pack"], ["Troves e Starter Sets", "bundles", "bundle"]],
   };
   const count = (f) => S.products.filter(f).length;
   const gearLinks = (g, page) => GEAR.map((c) => [S.categories[c].short, `${page}#gear-${c}`, gearOf(g).filter((p) => p.cat === c).length]).filter((l) => l[2]);
@@ -778,6 +794,7 @@
        <h6>Loja</h6>
        <a href="shop.html">Todos os produtos</a>
        <a href="index.html#boosters">Caixas em destaque</a>
+       <a href="shop.html?type=pack">Boosters individuais</a>
        <a href="index.html#preorders" style="color:var(--cyan)">Pré-vendas</a>
        <h6>Acessórios</h6>
        <a href="accessories.html">Todos os acessórios</a>
@@ -899,7 +916,7 @@
       : mediaHTML(p);
     const specs = p.packs
       ? [["Packs por caixa", p.packs], ["Cartas por pack", p.cards], ["Total de cartas", p.packs * p.cards], ["Preço por pack", fmt(perPack(p))]]
-      : [["Categoria", S.categories[p.cat].name], ["Formato", p.kind], ["Jogo", S.games[p.game].name], ["Disponibilidade", soldOut(p) ? "Esgotado" : p.badge === "preorder" ? "Pré-venda" : p.stock > 5 ? "Em stock" : `Restam ${p.stock}`]];
+      : [["Categoria", S.categories[p.cat].name], p.cat === "pack" ? ["Cartas por pack", p.cards] : ["Formato", p.kind], ["Jogo", S.games[p.game].name], ["Disponibilidade", soldOut(p) ? "Esgotado" : p.badge === "preorder" ? "Pré-venda" : p.stock > 5 ? "Em stock" : `Restam ${p.stock}`]];
     if (p.release) specs.push(["Lançamento", p.release]);
 
     $("#quickviewCard").setAttribute("style", vars(art(p)));
@@ -923,7 +940,7 @@
         </div>
         <div class="qv__notes">
           <span>${ICON.shield} Selado de fábrica, de distribuidores oficiais</span>
-          <span>${ICON.truck} Enviado em caixa dupla, com proteção nos cantos</span>
+          ${p.cat === "pack" ? "" : `<span>${ICON.truck} Enviado em caixa dupla, com proteção nos cantos</span>`}
           ${p.badge === "preorder" ? `<span>${ICON.cal} Garantia de descida de preço até ao lançamento</span>` : ""}
         </div>
       </div>`;
