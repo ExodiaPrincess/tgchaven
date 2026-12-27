@@ -1,6 +1,6 @@
 /* ==========================================================================
    PRISMATIC GAMES - Catalog data
-   Edit this file to change products, prices, stock and events.
+   Edit this file to change products, prices and stock.
    - `art` colours drive the CSS-rendered 3D boxes / accessory renders, and the
      glow behind products - set them to match the real box once you add photos.
 
@@ -697,13 +697,5 @@ window.STORE = {
       faces: { front: "assets/products/op-storage-nami-robin/front.webp", side: "assets/products/op-storage-nami-robin/right.webp", top: "assets/products/op-storage-nami-robin/top.webp",
         base: "#5ab4b4", dims: [210, 90, 132] },
       desc: "Caixa de arrumação oficial do One Piece Card Game com Nami e Robin." },
-  ],
-
-  events: [
-    { day: "Seg", time: "19:00", game: "riftbound", title: "Noite de Riftbound Constructed", fee: 8, seats: 32 },
-    { day: "Qua", time: "19:00", game: "pokemon",   title: "Liga Pokémon e noite de trocas", fee: 0, seats: 40 },
-    { day: "Sex", time: "19:30", game: "mtg",       title: "Friday Night Magic: Draft", fee: 15, seats: 24 },
-    { day: "Sáb", time: "14:00", game: "riftbound", title: "Draft de Riftbound", fee: 25, seats: 24 },
-    { day: "Dom", time: "13:00", game: "mtg",       title: "Domingo de Commander", fee: 5, seats: 48 },
   ],
 };

@@ -13,11 +13,15 @@ window.LAYOUT = {
       <span>✦ Envio grátis com seguimento acima de 150 €</span>
       <span>✦ Todas as booster boxes seguem seladas de fábrica, em caixa reforçada</span>
       <span>✦ Pré-vendas com garantia de descida de preço</span>
-      <span>✦ Draft de Riftbound todos os sábados, reserva o teu lugar</span>
       <span>✦ Envio grátis com seguimento acima de 150 €</span>
       <span>✦ Todas as booster boxes seguem seladas de fábrica, em caixa reforçada</span>
       <span>✦ Pré-vendas com garantia de descida de preço</span>
-      <span>✦ Draft de Riftbound todos os sábados, reserva o teu lugar</span>
+      <span>✦ Envio grátis com seguimento acima de 150 €</span>
+      <span>✦ Todas as booster boxes seguem seladas de fábrica, em caixa reforçada</span>
+      <span>✦ Pré-vendas com garantia de descida de preço</span>
+      <span>✦ Envio grátis com seguimento acima de 150 €</span>
+      <span>✦ Todas as booster boxes seguem seladas de fábrica, em caixa reforçada</span>
+      <span>✦ Pré-vendas com garantia de descida de preço</span>
     </div>
   </div>
 
@@ -43,7 +47,6 @@ window.LAYOUT = {
         <a class="nav__link" href="one-piece.html">One Piece</a>
         <a class="nav__link" href="lorcana.html">Lorcana</a>
         <a class="nav__link" href="accessories.html">Acessórios</a>
-        <a class="nav__link" href="index.html#play">Eventos</a>
         <a class="nav__link nav__link--hot" href="index.html#preorders">Pré-vendas</a>
       </nav>
 
@@ -90,7 +93,7 @@ window.LAYOUT = {
       <div class="newsletter">
         <div>
           <h3>Não percas nenhuma reposição.</h3>
-          <p class="muted">Avisos de stock, novas pré-vendas e convites para eventos. No máximo, um email por semana. <a class="link" href="privacidade.html">Política de privacidade</a></p>
+          <p class="muted">Avisos de stock e novas pré-vendas. No máximo, um email por semana. <a class="link" href="privacidade.html">Política de privacidade</a></p>
         </div>
         <form class="newsletter__form" id="newsletterForm">
           <label class="sr-only" for="nlEmail">Email</label>
@@ -131,7 +134,6 @@ window.LAYOUT = {
         <a href="termos.html#envios">Envios</a>
         <a href="termos.html#devolucoes">Devoluções</a>
         <a href="privacidade.html#contacto" data-contact hidden>Contactos</a>
-        <a href="index.html#play">Eventos</a>
       </div>
       <div>
         <h4>Legal</h4>

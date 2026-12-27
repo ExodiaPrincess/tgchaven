@@ -173,7 +173,7 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
   border-bottom: 1px solid var(--line);
   font-family: var(--f-label); font-size: 12px; font-weight: 600; letter-spacing: .08em;
 }
-.announce__track { display: flex; gap: 56px; width: max-content; height: 100%; align-items: center; animation: marquee 40s linear infinite; padding-left: 56px; }
+.announce__track { display: flex; gap: 56px; width: max-content; height: 100%; align-items: center; animation: marquee 62s linear infinite; padding-left: 56px; }
 .announce:hover .announce__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -970,33 +970,6 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .spotlight__price small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
 
 /* ==========================================================================
-   PLAY / SCHEDULE
-   ========================================================================== */
-.play { display: grid; grid-template-columns: 1fr 1.3fr; gap: 56px; align-items: start; }
-.play__copy .section__title { margin-bottom: 16px; }
-.play__perks { display: grid; gap: 14px; margin-top: 28px; }
-.play__perks div { padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
-.play__perks strong { font-family: var(--f-display); font-weight: 600; font-size: 16px; }
-.play__perks span { color: var(--muted); font-size: 14px; }
-.schedule { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.ev {
-  display: grid; grid-template-columns: 74px 1fr auto; gap: 18px; align-items: center;
-  padding: 16px 18px; border-radius: 18px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--gc) 10%, var(--surface)), var(--surface) 40%);
-  border: 1px solid var(--line);
-  transition: transform .35s var(--ease), border-color .3s;
-}
-.ev:hover { transform: translateX(6px); border-color: color-mix(in srgb, var(--gc) 50%, transparent); }
-.ev__day { text-align: center; border-right: 1px solid var(--line); padding-right: 14px; }
-.ev__day b { display: block; font-family: var(--f-display); font-size: 22px; font-weight: 600; color: var(--gc); line-height: 1; }
-.ev__day span { font-family: var(--f-label); font-size: 12px; color: var(--muted); }
-.ev__title { font-family: var(--f-display); font-weight: 600; font-size: 17px; margin: 0 0 4px; }
-.ev__meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); align-items: center; }
-.seats { width: 90px; height: 5px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
-.seats i { display: block; height: 100%; background: var(--gc); border-radius: inherit; }
-.ev .btn { --cut: 10px; height: 40px; padding: 0 18px; font-size: 11px; }
-
-/* ==========================================================================
    TRUST / NEWSLETTER / FOOTER
    ========================================================================== */
 .trust { margin-top: 96px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
@@ -1223,7 +1196,6 @@ body.is-locked { overflow: hidden; }
   .spotlight__copy { padding: 0 28px 36px; text-align: center; }
   .spotlight__copy p { margin-inline: auto; }
   .countdown, .spotlight__actions { justify-content: center; }
-  .play { grid-template-columns: 1fr; gap: 32px; }
   .trust { grid-template-columns: 1fr 1fr; }
   .newsletter { grid-template-columns: 1fr; padding: 30px 24px; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
@@ -1266,8 +1238,6 @@ body.is-locked { overflow: hidden; }
   .add-btn { --cut: 10px; width: 40px; height: 40px; }
   .pc__game { display: none; }
   .r-mat .mat-word { font-size: 11px; }
-  .ev { grid-template-columns: 60px 1fr; }
-  .ev .btn { grid-column: 1 / -1; }
   .trust { grid-template-columns: 1fr; }
   .newsletter__form { flex-direction: column; }
   .countdown div { width: 66px; }

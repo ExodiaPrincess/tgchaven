@@ -736,29 +736,6 @@
     countdownTimer = setInterval(tick, 1000);
   }
 
-  /* ============================================================== EVENTS */
-  function renderEvents() {
-    const colour = { riftbound: "var(--rb)", mtg: "var(--mtg)", pokemon: "var(--pkm)", onepiece: "var(--op)", lorcana: "var(--lor)" };
-    if (!$("#play")) return;
-    if (PAGE) $("#play").hidden = !S.events.some((e) => e.game === PAGE);
-    $("#schedule").innerHTML = S.events.map((e, i) => {
-      if (PAGE && e.game !== PAGE) return "";
-      const taken = Math.round(e.seats * (0.35 + ((i * 37) % 50) / 100));
-      return `<li class="ev" style="--gc:${colour[e.game]}">
-        <div class="ev__day"><b>${e.day}</b><span>${e.time}</span></div>
-        <div>
-          <h4 class="ev__title">${esc(e.title)}</h4>
-          <div class="ev__meta">
-            <span>${esc(gameShort(e.game))}</span>
-            <span>${e.fee ? `Entrada: ${fmt(e.fee)}` : "Entrada gratuita"}</span>
-            <span style="display:inline-flex;gap:8px;align-items:center">${e.seats - taken} lugares livres <span class="seats"><i style="width:${(taken / e.seats) * 100}%"></i></span></span>
-          </div>
-        </div>
-        <button class="btn btn--ghost" data-book="${i}">Reservar</button>
-      </li>`;
-    }).join("");
-  }
-
   /* ============================================================ MEGA MENU */
   // Box links per game: [label, #address on that game's page, product type, kind]. Gear links are added by themselves.
   const BOX_LINKS = {
@@ -804,9 +781,7 @@
        <a href="index.html#preorders" style="color:var(--cyan)">Pré-vendas</a>
        <h6>Acessórios</h6>
        <a href="accessories.html">Todos os acessórios</a>
-       ${GEAR.map((c) => `<a href="accessories.html#gear-${c}">${S.categories[c].name}</a>`).join("")}
-       <h6>Comunidade</h6>
-       <a href="index.html#play">Eventos</a>`;
+       ${GEAR.map((c) => `<a href="accessories.html#gear-${c}">${S.categories[c].name}</a>`).join("")}`;
     const here = PAGE ? S.games[PAGE].page : GEAR_PAGE ? "accessories.html" : null;
     if (here) $$(`.nav > a[href="${here}"]`).forEach((a) => a.setAttribute("aria-current", "page"));
   }
@@ -1014,7 +989,7 @@
     toastTimer = setTimeout(() => t.classList.remove("is-on"), 3200);
   }
 
-  /* ============================================================== EVENTS */
+  /* ============================================================== CLICKS */
   document.addEventListener("click", (e) => {
     const t = e.target.closest("button, a");
     if (!t) {
@@ -1051,11 +1026,6 @@
     if (d.qty) { const l = state.cart.find((x) => x.id === d.qty); if (l) setQty(d.qty, l.qty + Number(d.delta)); return; }
     if (d.remove) { setQty(d.remove, 0); return; }
     if ("checkout" in d) { toast(`<span><b>O checkout ainda é uma demonstração.</b><br><span class="muted">Ainda não é possível fazer pagamentos.</span></span>`); return; }
-    if (d.book) {
-      const ev = S.events[Number(d.book)];
-      toast(`<span><b>Lugar pedido ✦</b><br><span class="muted">${esc(ev.title)}, ${ev.day} ${ev.time}. Confirmamos por email.</span></span>`);
-      return;
-    }
     if (d.suggest) { $("#searchInput").value = d.suggest; renderSearch(d.suggest); return; }
     if (d.open) { e.preventDefault(); open(d.open); return; }
     if ("close" in d) { closeAll(); return; }
@@ -1176,7 +1146,6 @@
   setupSorting();
   setupFinder();
   renderTerms();
-  renderEvents();
   onScroll();
   // Render as soon as images are ready; on a slow network render after 1.5s and swap photos in when they land.
   const fallback = setTimeout(renderAll, 1500);
